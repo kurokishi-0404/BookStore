@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangaZone | High-Fidelity Reading</title>
+    <style>
+        /* --- Headphone Zone Inspired Palette --- */
+        :root {
+            --hz-blue: #007BFF;
+            --hz-dark: #212121;
+            --hz-light: #F5F5F5;
+            --hz-white: #FFFFFF;
+            --hz-grey: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--hz-white);
+            color: var(--hz-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            text-decoration: none;
+            color: var(--hz-dark);
+        }
+
+        .logo span {
+            color: var(--hz-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--hz-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--hz-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--hz-light);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            color: var(--hz-grey);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background-color: var(--hz-blue);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .container {
+            padding: 60px 8%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+           
+            margin-top: 10px;
+        }
+
+        /* Manga Grid */
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .manga-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .manga-card:hover .manga-img {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .manga-img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background-color: #ddd;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .manga-info h3 {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .manga-info p {
+            font-size: 0.85rem;
+            color: var(--hz-grey);
+            margin-top: 4px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--hz-blue);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: 2px;
+            z-index: 10;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">MANGA<span>ZONE</span></a>
+        <ul class="nav-links">
+            <li><a href="#">NEW ARRIVALS</a></li>
+            <li><a href="#">BESTSELLERS</a></li>
+            <li><a href="#">GENRES</a></li>
+            <li><a href="#">COMMUNITY</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>UNCOMPROMISED READING.</h1>
+        <p>Experience your favorite manga in high-fidelity.</p>
+        <button class="btn-primary">EXPLORE THE COLLECTION</button>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Trending This Week</h2>
+        
+        <div class="manga-grid">
+            <div class="manga-card">
+                <img src="ChainsawMan-Comic-Volume-1.webp" alt="Manga Cover" class="manga-img">
+                <div class="manga-info">
+                    <h3>Chainsaw Man</h3>
+                    <p>Action • Horror • Shonen</p>
+                </div>
+            </div>
+
+            <div class="manga-card">
+                <img src="image.png" alt="Manga Cover" class="manga-img">
+                <div class="manga-info">
+                    <h3>Berserk</h3>
+                    <p>Dark Fantasy • Seinen</p>
+                </div>
+            </div>
+
+            <div class="manga-card">
+                <img src="Volume_14 copy.webp" alt="Manga Cover" class="manga-img">
+                <div class="manga-info">
+                    <h3>MF Ghost</h3>
+                    <p>Historical • Martial Arts</p>
+                </div>
+            </div>
+
+            <div class="manga-card">
+                <img src="image copy.png" alt="Manga Cover" class="manga-img">
+                <div class="manga-info">
+                    <h3>Oshi No Ko</h3>
+                    <p>Drama • Supernatural</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
